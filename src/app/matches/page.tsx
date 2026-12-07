@@ -1,57 +1,42 @@
 import type { Metadata } from "next";
-import PlaceholderImage from "@/components/PlaceholderImage";
-import FixtureRow from "@/components/FixtureRow";
-import ResultsFilter from "@/components/ResultsFilter";
-import { images } from "@/data/images";
+import MatchCard from "@/components/MatchCard";
+import PageHeader from "@/components/PageHeader";
+import Results from "@/components/Results";
+import { INSTAGRAM_URL } from "@/data/club";
 import { getClubData } from "@/lib/clubData";
 
 export const metadata: Metadata = {
   title: "Matches",
-  description: "Upcoming fixtures and recent results for NY Fanaticos.",
+  description: "Upcoming fixtures and results for NY Fanaticos.",
 };
 
 export default async function MatchesPage() {
-  const { fixtures, results: resultsByDateDesc } = await getClubData();
+  const { fixtures, results } = await getClubData();
 
   return (
     <>
-      <section className="relative flex h-[46vh] min-h-[320px] items-end overflow-hidden">
-        <PlaceholderImage asset={images.matchesHero} className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8">
-          <h1 className="font-display text-6xl sm:text-8xl">MATCHES</h1>
-        </div>
-      </section>
+      <PageHeader title="Matches" />
 
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-          <h2 className="font-display text-3xl sm:text-4xl">Upcoming Fixtures</h2>
-          <div className="mt-8 space-y-4">
+      <section className="bg-background">
+        <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+          <h2 className="font-display text-3xl">Upcoming</h2>
+          <div className="mt-6 space-y-4">
             {fixtures.length > 0 ? (
-              fixtures.map((m) => <FixtureRow key={m.id} match={m} />)
+              fixtures.map((m) => <MatchCard key={m.id} match={m} />)
             ) : (
-              <div className="border border-dashed border-border bg-background-alt p-10 text-center text-sm text-muted">
-                No upcoming fixtures confirmed yet. Follow{" "}
-                <a
-                  href="https://instagram.com/nyfanaticos"
-                  target="_blank"
-                  rel="noreferrer noopener"
-                  className="text-accent"
-                >
+              <p className="border border-dashed border-border p-8 text-center text-sm text-muted">
+                No fixtures confirmed yet. Follow{" "}
+                <a href={INSTAGRAM_URL} target="_blank" rel="noreferrer noopener" className="text-accent">
                   @nyfanaticos
                 </a>{" "}
-                for schedule updates.
-              </div>
+                for updates.
+              </p>
             )}
           </div>
-        </div>
-      </section>
 
-      <section className="border-t border-border bg-background-alt">
-        <div className="mx-auto max-w-4xl px-5 py-16 sm:px-8 sm:py-24">
-          <h2 className="font-display text-3xl sm:text-4xl">Results</h2>
-          <div className="mt-8">
-            <ResultsFilter results={resultsByDateDesc} />
+          <h2 className="font-display mt-16 text-3xl">Results</h2>
+          <div className="mt-6">
+            <Results results={results} />
           </div>
         </div>
       </section>

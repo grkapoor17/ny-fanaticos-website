@@ -3,7 +3,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import PlayerPhoto from "@/components/PlayerPhoto";
 import PlayerSeasonTable from "@/components/PlayerSeasonTable";
-import { playerImage } from "@/data/images";
 import { getPlayer, getPlayerSeasons, getPlayerDebut } from "@/data/players";
 import { getClubData } from "@/lib/clubData";
 import { formatDate } from "@/lib/date";
@@ -51,7 +50,7 @@ export default async function PlayerPage({ params }: { params: Promise<{ id: str
 
           <div className="mt-8 grid gap-8 sm:grid-cols-[280px_1fr] sm:items-end sm:gap-12">
             <div className="relative aspect-[3/4] w-full max-w-[280px] overflow-hidden border border-border">
-              <PlayerPhoto asset={playerImage(player)} className="h-full w-full" />
+              <PlayerPhoto player={player} sizes="280px" className="h-full w-full" />
               {player.captain && (
                 <div className="absolute right-0 top-0 bg-accent px-2 py-1 text-[10px] font-bold uppercase tracking-widest text-background">
                   Captain
