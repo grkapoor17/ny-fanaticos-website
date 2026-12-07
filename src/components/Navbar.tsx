@@ -3,13 +3,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { INSTAGRAM_URL } from "@/data/club";
+import crest from "@/assets/crest.jpg";
 
 const links = [
-  { href: "/", label: "Home" },
   { href: "/matches", label: "Matches" },
   { href: "/squad", label: "Squad" },
   { href: "/club", label: "Club" },
-  { href: "/sponsors", label: "Sponsors" },
   { href: "/join", label: "Join" },
 ];
 
@@ -34,7 +34,7 @@ export default function Navbar() {
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2.5 font-display text-2xl tracking-wide text-foreground">
-          <Image src="/images/crest.jpg" alt="" width={36} height={36} className="rounded-full" priority />
+          <Image src={crest} alt="" width={36} height={36} className="rounded-full" preload />
           NY FANATICOS
         </Link>
 
@@ -52,7 +52,7 @@ export default function Navbar() {
 
         <div className="flex items-center gap-4">
           <a
-            href="https://instagram.com/nyfanaticos"
+            href={INSTAGRAM_URL}
             target="_blank"
             rel="noreferrer noopener"
             aria-label="NY Fanaticos on Instagram"
@@ -87,7 +87,7 @@ export default function Navbar() {
             ))}
             <li className="pt-3">
               <a
-                href="https://instagram.com/nyfanaticos"
+                href={INSTAGRAM_URL}
                 target="_blank"
                 rel="noreferrer noopener"
                 className="flex items-center gap-2 text-sm uppercase tracking-wide text-accent"

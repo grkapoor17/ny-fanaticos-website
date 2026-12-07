@@ -15,37 +15,24 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
-const siteUrl = "https://nyfanaticos.com";
+const siteUrl = "https://www.nyfanaticos.com";
+const title = "NY Fanaticos | Football in New York City";
+const description =
+  "NY Fanaticos is an amateur football club in New York City. Fixtures, results, the squad and how to join.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
-  title: {
-    default: "NY Fanaticos | New York City Football Club",
-    template: "%s | NY Fanaticos",
-  },
-  description:
-    "Official website of NY Fanaticos, an independent football club competing in New York City. Fixtures, results, squad, club news and more.",
-  openGraph: {
-    title: "NY Fanaticos | New York City Football Club",
-    description:
-      "Official website of NY Fanaticos, an independent football club competing in New York City. Fixtures, results, squad, club news and more.",
-    url: siteUrl,
-    siteName: "NY Fanaticos",
-    locale: "en_US",
-    type: "website",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "NY Fanaticos | New York City Football Club",
-    description:
-      "Official website of NY Fanaticos, an independent football club competing in New York City.",
-  },
+  title: { default: title, template: "%s | NY Fanaticos" },
+  description,
+  openGraph: { title, description, url: siteUrl, siteName: "NY Fanaticos", locale: "en_US", type: "website" },
+  twitter: { card: "summary_large_image", title, description },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${bebas.variable} ${inter.variable} antialiased`}>
+    // Font variables go on <html> so the theme's --font-* tokens (defined on :root) can resolve them.
+    <html lang="en" className={`${bebas.variable} ${inter.variable}`}>
+      <body className="antialiased">
         <Navbar />
         <main>{children}</main>
         <Footer />

@@ -23,8 +23,11 @@ in `supabase/migrations/` and are applied with
 `club-data` tag (revalidated hourly, and immediately on admin edits).
 Player appearances/goals are computed from `match_players`, never stored.
 
-Static content (section images, honours, sponsors, staff) still lives in
-`src/data/` and `/public`.
+Static content (honours, sponsor, staff, contact links) lives in
+`src/data/club.ts`; site photos live in `src/assets/` and are imported
+directly so `next/image` resizes them. Keep source photos under ~2000px.
+Player photos are resized by `next/image` too (allowed via
+`images.remotePatterns` in `next.config.ts`).
 
 Env vars: see `.env.local.example`. Vercel needs `NEXT_PUBLIC_SUPABASE_URL`
 and `NEXT_PUBLIC_SUPABASE_ANON_KEY`.

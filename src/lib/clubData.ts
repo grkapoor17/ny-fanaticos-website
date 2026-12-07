@@ -1,12 +1,10 @@
 import { cache } from "react";
-import type { Competition } from "@/data/competitions";
 import { byDateDesc, type Match, type Scorer } from "@/data/matches";
 import { buildPlayers, type Player, type Position, type RosterEntry } from "@/data/players";
 import { createPublicClient } from "@/lib/supabase";
 import { playerPhotoUrl } from "@/lib/storage";
 
 export type ClubData = {
-  competitions: Competition[];
   /** Roster order, with appearances/goals from completed matches. */
   players: Player[];
   /** Upcoming, soonest first. */
@@ -14,8 +12,6 @@ export type ClubData = {
   /** Completed, most recent first. */
   results: Match[];
 };
-
-type CompetitionRow = { id: string; name: string; season: string; status: string; summary: string };
 
 type PlayerRow = {
   id: string;
@@ -83,12 +79,7 @@ function toMatch(row: MatchRow): Match {
 export const getClubData = cache(async (): Promise<ClubData> => {
   const supabase = createPublicClient();
 
-  const [competitionsRes, playersRes, matchesRes] = await Promise.all([
-    supabase
-      .from("competitions")
-      .select("id, name, season, status, summary")
-      .order("starts_on", { ascending: false, nullsFirst: true })
-      .order("name"),
+  const [playersRes, matchesRes] = await Promise.all([
     supabase
       .from("players")
       .select("id, name, number, position, captain, active, photo_path")
@@ -102,7 +93,7 @@ export const getClubData = cache(async (): Promise<ClubData> => {
   ]);
 
   // Throw rather than render an empty site: on failure Next keeps serving the last good page.
-  for (const res of [competitionsRes, playersRes, matchesRes]) {
+  for (const res of [playersRes, matchesRes]) {
     if (res.error) throw new Error(`Supabase query failed: ${res.error.message}`);
   }
 
@@ -121,7 +112,6 @@ export const getClubData = cache(async (): Promise<ClubData> => {
   }));
 
   return {
-    competitions: competitionsRes.data as CompetitionRow[],
     players: buildPlayers(roster, results),
     fixtures,
     results,

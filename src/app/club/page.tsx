@@ -1,136 +1,137 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import PlaceholderImage from "@/components/PlaceholderImage";
-import PlayerPhoto from "@/components/PlayerPhoto";
-import { images, staffImage } from "@/data/images";
-import { honours } from "@/data/honours";
-import { staff } from "@/data/staff";
+import PageHeader from "@/components/PageHeader";
+import { honours, sponsor, staff, CONTACT_EMAIL } from "@/data/club";
+import team from "@/assets/team.jpg";
+import lydias from "@/assets/lydias.jpg";
+import reshma from "@/assets/reshma.jpg";
 
 export const metadata: Metadata = {
   title: "Club",
-  description: "The story of NY Fanaticos — an independent football club based in New York City.",
+  description: "The story, honours and partners of NY Fanaticos, an amateur football club in New York City.",
 };
+
+const staffPhotos: Record<string, typeof reshma> = { reshma };
 
 export default function ClubPage() {
   return (
     <>
-      <section className="relative flex h-[56vh] min-h-[380px] items-end overflow-hidden">
-        <PlaceholderImage asset={images.clubHero} className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-background/10" />
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-12 sm:px-8">
-          <h1 className="font-display text-6xl sm:text-8xl">THE CLUB</h1>
-        </div>
-      </section>
+      <PageHeader title="The Club" />
 
-      {/* WHO WE ARE */}
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-          <PlaceholderImage
-            asset={images.crest}
-            className="mx-auto mb-8 block h-28 w-28 rounded-full sm:h-36 sm:w-36"
+      {/* STORY */}
+      <section className="bg-background">
+        <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+          <Image
+            src={team}
+            alt="The NY Fanaticos squad"
+            placeholder="blur"
+            preload
+            sizes="(min-width: 1024px) 1024px, 100vw"
+            className="aspect-[16/9] w-full object-cover"
           />
-          <h2 className="font-display text-3xl sm:text-4xl">Who We Are</h2>
-          <p className="mt-6 text-lg text-foreground/80">
-            NY Fanaticos is an independent football club based in New York City. The club grew
-            organically — from a group of friends playing together into a competitive team
-            competing across NYC leagues.
-          </p>
-        </div>
-      </section>
-
-      {/* OUR FOOTBALL */}
-      <section className="border-t border-border bg-background-alt">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-          <h2 className="font-display text-3xl sm:text-4xl">Our Football</h2>
-          <ul className="mt-6 space-y-3 text-lg text-foreground/80">
-            <li>Competitive 7-a-side football</li>
-            <li>Multiple leagues and seasons</li>
-            <li>A strong emphasis on improving</li>
-            <li>Playing attractive, competitive football</li>
-            <li>Maintaining the social and community side of the club</li>
-          </ul>
-        </div>
-      </section>
-
-      {/* OUR CITY */}
-      <section className="relative overflow-hidden border-t border-border">
-        <PlaceholderImage asset={images.clubCity} className="absolute inset-0 h-full w-full" />
-        <div className="absolute inset-0 bg-background/80" />
-        <div className="relative z-10 mx-auto max-w-3xl px-5 py-24 sm:px-8 sm:py-32">
-          <h2 className="font-display text-3xl sm:text-4xl">Our City</h2>
-          <p className="mt-6 text-lg text-foreground/80">
-            No private training ground. No giant academy. Just New York pitches, late-night
-            games, weekend fixtures, and a group that keeps showing up.
-          </p>
+          <div className="mt-10 max-w-2xl space-y-4 text-lg text-foreground/80">
+            <p>
+              NY Fanaticos started as a group of friends who wanted to play football. It&apos;s grown into a
+              competitive 7-a-side club playing multiple NYC leagues, mostly in Manhattan and Brooklyn.
+            </p>
+            <p>
+              No training ground, no academy. Just New York pitches, late-night kickoffs and a group that keeps
+              showing up. We play to win, but the club has always been about the people around it.
+            </p>
+          </div>
+          <Link href="/join" className="mt-6 inline-block text-sm font-semibold uppercase tracking-wide text-accent">
+            Play for us →
+          </Link>
         </div>
       </section>
 
       {/* HONOURS */}
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-          <h2 className="font-display text-3xl sm:text-4xl">Honours</h2>
-          <div className="mt-8 space-y-4">
-            {honours.map((h, i) => (
-              <div
-                key={i}
-                className="flex items-center justify-between border border-border bg-background-alt px-6 py-5"
-              >
-                <div>
-                  <div className="font-display text-xl tracking-wide">{h.competition}</div>
-                  <div className="text-sm text-muted">{h.season}</div>
-                </div>
-                <div className="text-sm font-semibold uppercase tracking-wide text-accent">
-                  {h.result}
-                </div>
+      <Section title="Honours" alt>
+        <ul className="divide-y divide-border border-y border-border">
+          {honours.map((h) => (
+            <li key={`${h.season}-${h.competition}`} className="flex items-center justify-between gap-4 py-5">
+              <div>
+                <div className="font-display text-xl tracking-wide">{h.competition}</div>
+                <div className="text-sm text-muted">{h.season}</div>
               </div>
-            ))}
+              <div className="text-sm font-semibold uppercase tracking-wide text-accent">{h.result}</div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* PARTNERS */}
+      <Section id="partners" title="Partners">
+        <div className="grid gap-8 md:grid-cols-[2fr_3fr] md:items-center md:gap-12">
+          <Image
+            src={lydias}
+            alt="Two NY Fanaticos players outside Lydia's"
+            placeholder="blur"
+            sizes="(min-width: 768px) 400px, 100vw"
+            className="aspect-[4/5] w-full object-cover"
+          />
+          <div>
+            <p className="text-xs uppercase tracking-[0.3em] text-muted">Primary sponsor</p>
+            <h3 className="font-display mt-2 text-4xl">{sponsor.name}</h3>
+            <p className="mt-4 text-lg text-foreground/80">{sponsor.description}</p>
+            <a
+              href={sponsor.url}
+              target="_blank"
+              rel="noreferrer noopener"
+              className="mt-5 inline-block text-sm font-semibold uppercase tracking-wide text-accent"
+            >
+              Visit Lydia&apos;s →
+            </a>
+            <p className="mt-10 border-t border-border pt-6 text-sm text-muted">
+              Local business interested in jersey, social or matchday sponsorship?{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="text-foreground underline-offset-4 hover:underline">
+                {CONTACT_EMAIL}
+              </a>
+            </p>
           </div>
         </div>
-      </section>
+      </Section>
 
-      {/* OFF THE PITCH */}
-      <section className="border-t border-border bg-background">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-          <h2 className="font-display text-3xl sm:text-4xl">Off the Pitch</h2>
-          <p className="mt-6 text-lg text-foreground/80">
-            The people running things behind the scenes.
-          </p>
-          <div className="mt-8 grid gap-6 sm:grid-cols-2">
-            {staff.map((s) => (
-              <div
-                key={s.id}
-                className="flex items-center gap-6 border border-border bg-background-alt px-8 py-7"
-              >
-                <PlayerPhoto
-                  asset={staffImage(s.id)}
-                  className="h-24 w-24 shrink-0 overflow-hidden rounded-full"
-                />
-                <div>
-                  <div className="font-display text-2xl tracking-wide">{s.name}</div>
-                  <div className="text-base text-muted">{s.role}</div>
-                </div>
+      {/* BEHIND THE CLUB */}
+      <Section title="Behind the Club" alt>
+        <ul className="flex flex-wrap gap-x-10 gap-y-6">
+          {staff.map((s) => (
+            <li key={s.id} className="flex items-center gap-4">
+              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-background">
+                {staffPhotos[s.id] && (
+                  <Image src={staffPhotos[s.id]} alt={s.name} fill sizes="64px" className="object-cover" />
+                )}
               </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT'S NEXT */}
-      <section className="border-t border-border bg-background-alt">
-        <div className="mx-auto max-w-3xl px-5 py-16 sm:px-8 sm:py-24">
-          <h2 className="font-display text-3xl sm:text-4xl">What&apos;s Next</h2>
-          <p className="mt-6 text-lg text-foreground/80">
-            NY Fanaticos intends to keep competing at stronger levels, enter more competitions,
-            build its identity, and continue growing the player and community base.
-          </p>
-          <Link
-            href="/join"
-            className="mt-6 inline-block text-sm font-semibold uppercase tracking-wide text-accent"
-          >
-            Join the Club →
-          </Link>
-        </div>
-      </section>
+              <div>
+                <div className="font-display text-xl tracking-wide">{s.name}</div>
+                <div className="text-sm text-muted">{s.role}</div>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
     </>
+  );
+}
+
+function Section({
+  id,
+  title,
+  alt = false,
+  children,
+}: {
+  id?: string;
+  title: string;
+  alt?: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <section id={id} className={`scroll-mt-20 border-t border-border ${alt ? "bg-background-alt" : "bg-background"}`}>
+      <div className="mx-auto max-w-5xl px-5 py-12 sm:px-8 sm:py-16">
+        <h2 className="font-display text-3xl sm:text-4xl">{title}</h2>
+        <div className="mt-8">{children}</div>
+      </div>
+    </section>
   );
 }

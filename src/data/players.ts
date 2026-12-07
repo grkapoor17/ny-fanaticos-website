@@ -56,10 +56,6 @@ export function playersByPosition(players: Player[], position: Position): Player
     .sort((a, b) => (a.number ?? Infinity) - (b.number ?? Infinity) || a.name.localeCompare(b.name));
 }
 
-export function featuredPlayers(players: Player[]): Player[] {
-  return players.filter((p) => p.active).slice(0, 6);
-}
-
 export function getPlayer(players: Player[], id: string): Player | null {
   return players.find((p) => p.id === id) ?? null;
 }

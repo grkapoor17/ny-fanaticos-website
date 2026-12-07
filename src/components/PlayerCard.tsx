@@ -1,6 +1,5 @@
 import Link from "next/link";
 import type { Player } from "@/data/players";
-import { playerImage } from "@/data/images";
 import PlayerPhoto from "./PlayerPhoto";
 
 export default function PlayerCard({ player }: { player: Player }) {
@@ -10,7 +9,7 @@ export default function PlayerCard({ player }: { player: Player }) {
       className="group relative block overflow-hidden border border-border bg-background-alt"
     >
       <div className="relative aspect-[3/4]">
-        <PlayerPhoto asset={playerImage(player)} className="h-full w-full" />
+        <PlayerPhoto player={player} sizes="(min-width: 1024px) 240px, (min-width: 640px) 33vw, 50vw" className="h-full w-full" />
 
         <div className="absolute left-0 top-0 font-display px-3 py-1 text-4xl leading-none text-foreground/90 [text-shadow:0_2px_10px_rgba(0,0,0,0.6)] sm:text-5xl">
           {player.number}

@@ -47,3 +47,22 @@ export function byDateDesc(a: Match, b: Match): number {
   if (!a.date || !b.date) return 0;
   return a.date < b.date ? 1 : -1;
 }
+
+export type Outcome = "W" | "D" | "L";
+
+/** Win/draw/loss from the score; a level score decided on penalties counts as W/L. */
+export function outcome(m: Match): Outcome | null {
+  const us = m.nyFanaticosScore;
+  const them = m.opponentScore;
+  if (us === null || them === null) return null;
+  if (us !== them) return us > them ? "W" : "L";
+  if (m.penaltiesFor !== null && m.penaltiesAgainst !== null && m.penaltiesFor !== m.penaltiesAgainst) {
+    return m.penaltiesFor > m.penaltiesAgainst ? "W" : "L";
+  }
+  return "D";
+}
+
+/** "Competition — Season", the key results are grouped and filtered by. */
+export function seasonKey(m: Match): string {
+  return `${m.competition} — ${m.season}`;
+}
